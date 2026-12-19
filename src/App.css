@@ -1,0 +1,321 @@
+
+/* Main App */
+.app {
+  min-height: 100vh;
+  padding: 30px 20px;
+  background: #f5f6fc;
+  color: #25243a;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+header h1 {
+  font-size: 36px;
+  color: #6554c0;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #77758a;
+  font-size: 16px;
+}
+
+/* Main Layout */
+main {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Common Card Styling */
+.group-section,
+.expense-section,
+.expense-list,
+.summary-section,
+.balance-section,
+.settlement-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(30, 30, 70, 0.06);
+}
+
+h2 {
+  color: #393653;
+  font-size: 21px;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+h3 {
+  color: #514b75;
+}
+
+/* Inputs and Dropdowns */
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #deddea;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #7665d5;
+  box-shadow: 0 0 0 3px rgba(118, 101, 213, 0.12);
+}
+
+/* Buttons */
+button {
+  background: #6b5bd2;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  margin: 8px 5px 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #5142b3;
+}
+
+/* Lists */
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin: 12px 0;
+  color: #55536a;
+}
+
+/* Expense History */
+.expense-list li {
+  padding: 12px;
+  background: #f8f7fd;
+  border-radius: 8px;
+}
+
+/* Delete Button */
+.expense-list li button {
+  background: #e65b69;
+  padding: 7px 12px;
+  margin-left: 10px;
+}
+
+.expense-list li button:hover {
+  background: #c83e4d;
+}
+
+/* Summary */
+.summary-section h3 {
+  background: #f5f3ff;
+  padding: 14px;
+  border-radius: 8px;
+  color: #6251bf;
+}
+
+/* Individual Balances */
+.balance-section > div {
+  padding: 15px;
+  margin: 12px 0;
+  background: #f8f7fd;
+  border-radius: 10px;
+}
+
+.balance-section h3 {
+  margin-top: 0;
+}
+
+/* Settlement */
+.settlement-section {
+  border-left: 5px solid #6b5bd2;
+}
+
+.settlement-section li {
+  background: #f1efff;
+  padding: 14px;
+  border-radius: 8px;
+  list-style-position: inside;
+  font-weight: 600;
+  color: #5142b3;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 12px;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+
+  .group-section,
+  .expense-section,
+  .expense-list,
+  .summary-section,
+  .balance-section,
+  .settlement-section {
+    padding: 18px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  .expense-list li button {
+    display: block;
+    margin: 10px 0 0;
+  }
+}
+
+/* Input field improvements */
+input,
+select {
+  background-color: #ffffff;
+  color: #25243a;
+}
+
+input::placeholder {
+  color: #9996aa;
+  opacity: 1;
+}
+
+/* Group member list alignment */
+.group-section ul {
+  display: block;
+  text-align: left;
+  padding-left: 25px;
+}
+
+.group-section li {
+  text-align: left;
+  padding: 5px 0;
+}
+
+/* Expense History Improvements */
+.expense-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.expense-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+  background: #f8f7fd;
+  border: 1px solid #eeecf7;
+  border-radius: 10px;
+}
+
+.expense-list li button {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Group Summary */
+.summary-section h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f3f0ff;
+  padding: 16px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+/* Individual Balance Cards */
+.balance-section > div {
+  background: #faf9ff;
+  border: 1px solid #eeebfa;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.balance-section > div h3 {
+  color: #6251bf;
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.balance-section > div p {
+  color: #66647a;
+  margin: 9px 0;
+  font-size: 15px;
+}
+
+/* Settlement Summary */
+.settlement-section {
+  background: #ffffff;
+  border-left: 5px solid #6b5bd2;
+}
+
+.settlement-section ul {
+  padding: 0;
+  list-style: none;
+}
+
+.settlement-section li {
+  background: #f3f0ff;
+  color: #5142b3;
+  padding: 16px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .app {
+    padding: 15px 10px;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  main {
+    width: 100%;
+  }
+
+  .group-section,
+  .expense-section,
+  .expense-list,
+  .summary-section,
+  .balance-section,
+  .settlement-section {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .expense-list li {
+    flex-wrap: wrap;
+  }
+
+  .expense-list li button {
+    margin-left: auto;
+  }
+
+  button {
+    max-width: 100%;
+  }
+}
