@@ -2,46 +2,44 @@
 
 **Split expenses. Stay friends.**
 
-SplitEasy is a MERN stack expense-sharing application that helps friends and roommates manage shared expenses and calculate who owes whom.
+SplitEasy is a MERN stack expense-sharing application that helps friends, roommates, and groups track shared expenses and calculate settlements easily.
 
 ## Features
 
-- Create a group with 2–6 members.
-- Add shared expenses.
-- Select the person who paid for each expense.
+- Add and manage group members (2–6 people).
+- Add expenses and select who paid.
 - View expense history.
 - Delete expenses.
-- Calculate total spending and equal shares.
+- Automatically calculate total spending and equal shares.
 - View individual balances.
-- Generate a settlement summary.
+- Calculate who owes whom.
 - Store data in MongoDB so it persists after refreshing.
 
 ## Tech Stack
 
-**Frontend**
-- React.js
-- Vite
-- CSS
-- Axios
-
-**Backend**
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+- **Frontend:** React, Vite, CSS, Axios
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB Atlas
+- **ODM:** Mongoose
 
 ## Project Structure
 
 ```text
 SplitEasy/
-├── src/
-├── public/
+├── client/
+│   ├── public/
+│   ├── src/
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
 ├── server/
 │   ├── models/
 │   ├── routes/
 │   ├── .env.example
+│   ├── package.json
 │   └── server.js
-├── package.json
+├── .gitignore
 └── README.md
 ```
 
@@ -54,45 +52,39 @@ git clone https://github.com/lakshita2003/Spliteasy.git
 cd Spliteasy
 ```
 
-### 2. Install frontend dependencies
-
-```bash
-npm install
-```
-
-### 3. Install backend dependencies
+### 2. Set up the backend
 
 ```bash
 cd server
 npm install
 ```
 
-### 4. Configure environment variables
+Create a `.env` file inside the `server` folder using `.env.example` as a template.
 
-Create a `.env` file inside the server folder:
+Add your MongoDB connection string and port:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
 ```
 
-### 5. Start the backend
-
-From the server folder:
+Start the backend:
 
 ```bash
 node server.js
 ```
 
-### 6. Start the frontend
+### 3. Set up the frontend
 
-Open another terminal in the main project folder:
+Open a new terminal:
 
 ```bash
+cd client
+npm install
 npm run dev
 ```
 
-Open the local URL shown by Vite in your browser.
+Open the local URL displayed by Vite in your browser.
 
 ## API Endpoints
 
