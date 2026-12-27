@@ -1,16 +1,115 @@
-# React + Vite
+# SplitEasy
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Split expenses. Stay friends.**
 
-Currently, two official plugins are available:
+SplitEasy is a MERN stack expense-sharing application that helps friends and roommates manage shared expenses and calculate who owes whom.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Create a group with 2–6 members.
+- Add shared expenses.
+- Select the person who paid for each expense.
+- View expense history.
+- Delete expenses.
+- Calculate total spending and equal shares.
+- View individual balances.
+- Generate a settlement summary.
+- Store data in MongoDB so it persists after refreshing.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+**Frontend**
+- React.js
+- Vite
+- CSS
+- Axios
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+
+## Project Structure
+
+```text
+SplitEasy/
+├── src/
+├── public/
+├── server/
+│   ├── models/
+│   ├── routes/
+│   ├── .env.example
+│   └── server.js
+├── package.json
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/lakshita2003/Spliteasy.git
+cd Spliteasy
+```
+
+### 2. Install frontend dependencies
+
+```bash
+npm install
+```
+
+### 3. Install backend dependencies
+
+```bash
+cd server
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file inside the server folder:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+PORT=5000
+```
+
+### 5. Start the backend
+
+From the server folder:
+
+```bash
+node server.js
+```
+
+### 6. Start the frontend
+
+Open another terminal in the main project folder:
+
+```bash
+npm run dev
+```
+
+Open the local URL shown by Vite in your browser.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/people | Get all members |
+| POST | /api/people | Add a member |
+| DELETE | /api/people/:id | Delete a member |
+| GET | /api/expenses | Get all expenses |
+| POST | /api/expenses | Add an expense |
+| PUT | /api/expenses/:id | Update an expense |
+| DELETE | /api/expenses/:id | Delete an expense |
+
+## Live Demo
+
+https://spliteasy-blue.vercel.app/
+
+## Author
+
+Lakshita Chaturvedi
