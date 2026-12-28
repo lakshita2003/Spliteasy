@@ -22,11 +22,17 @@ router.post("/", async (req, res) => {
   try {
     const { description, amount, paidBy } = req.body;
 
-    if (!description || !amount || amount <= 0 || !paidBy) {
-      return res.status(400).json({
-        message: "Please provide valid expense details.",
-      });
-    }
+   if (
+  !description ||
+  !description.trim() ||
+  !Number.isFinite(Number(amount)) ||
+  Number(amount) <= 0 ||
+  !paidBy
+) {
+  return res.status(400).json({
+    message: "Please provide valid expense details.",
+  });
+}
 
     const person = await Person.findById(paidBy);
 
@@ -50,14 +56,17 @@ router.post("/", async (req, res) => {
   }
 });
 
+
 // PUT to edit an expense
 router.put("/:id", async (req, res) => {
   try {
     const { description, amount, paidBy } = req.body;
 
     if (
-      (description !== undefined && !description.trim()) ||
-      (amount !== undefined && (!Number.isFinite(Number(amount)) || Number(amount) <= 0))
+      (description !== undefined &&
+        (typeof description !== "string" || !description.trim())) ||
+      (amount !== undefined &&
+        (!Number.isFinite(Number(amount)) || Number(amount) <= 0))
     ) {
       return res.status(400).json({
         message: "Please provide valid expense details.",
@@ -92,7 +101,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// DELETE an expense
 router.delete("/:id", async (req, res) => {
   try {
     const expense = await Expense.findByIdAndDelete(req.params.id);
